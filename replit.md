@@ -1,6 +1,6 @@
-# [Project name]
+# Microdoses of Well-being
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A mobile-first wellbeing companion based on psychologist Raul Rojas's Calm, Perspective, and Flow framework.
 
 ## Run & Operate
 
@@ -22,19 +22,22 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/microdoses` — React client application, served at `/`.
+- The original source PDF is retained under `.local/conversation-workspace/files/attached_assets/`.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The first release is a review demo, not a clinical patient portal. Use device-local demo progress rather than collecting client information before authentication, consent, and access controls are agreed.
+- The app supports short real-world practices rather than prolonged screen time, compulsory journals, or punitive streaks. This follows the source document's low-friction principle.
+- Clinical wording and claims require Raul's approval before client use. Do not promise immediate relief, imply all distress is self-created, or claim the app is monitored.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Guided Calm, Perspective, and Flow practices; optional before-and-after check-ins; the seven-day practice plan; local practice history; and method and support information.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+The user is building this for psychologist Raul Rojas and his clients, based on the uploaded “Microdoses of Well-being” document.
 
 ## Gotchas
 

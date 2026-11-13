@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Microdoses of Well-being"
+description = "A gentle companion for psychologist Raul Rojas’s clients to practice Calm, Perspective, and Flow through short guided exercises and a weekly wellbeing plan. Demo only, with device-local progress."
+version = "1.0.0"
+id = "artifacts/microdoses"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22515
+
+[services.development]
+run = "pnpm --filter @workspace/microdoses run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/microdoses", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/microdoses/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22515"
+BASE_PATH = "/"
