@@ -12,6 +12,7 @@ import Week from '@/pages/week';
 import ProgressPage from '@/pages/progress';
 import About from '@/pages/about';
 import PracticePage from '@/pages/practice';
+import { LanguageProvider } from '@/lib/i18n';
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
 
 function App() {
   return (
+    <LanguageProvider>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
@@ -51,6 +53,7 @@ function App() {
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
+    </LanguageProvider>
   );
 }
 

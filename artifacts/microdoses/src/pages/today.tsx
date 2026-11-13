@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { MOODS, WEEK, getPractice, todayIndex } from "@/lib/content";
+import { todayIndex } from "@/lib/content";
+import { useContent, useLanguage } from "@/lib/i18n";
 import { useSessions } from "@/lib/store";
 import { LocalNotice, PillarMark, PillarTag, PracticeCard } from "@/components/bits";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,8 @@ function greeting() {
 }
 
 export default function Today() {
+  const { t, locale } = useLanguage();
+  const { MOODS, WEEK, getPractice } = useContent();
   const plan = WEEK[todayIndex()];
   const planPractice = getPractice(plan.practiceId)!;
   const [mood, setMood] = useState<string | null>(null);
@@ -28,22 +31,22 @@ export default function Today() {
     <div className="space-y-12">
       <section className="rise space-y-3">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-          {plan.day} · {new Date().toLocaleDateString(undefined, { month: "long", day: "numeric" })}
+          {plan.day} · {new Date().toLocaleDateString(locale, { month: "long", day: "numeric" })}
         </p>
         <h1 className="text-[2.6rem] font-light leading-[1.02] md:text-6xl">
-          {greeting()}.
+          {t(greeting())}.
           <br />
-          <span className="italic text-primary">A minute is enough.</span>
+          <span className="italic text-primary">{t("A minute is enough.")}</span>
         </h1>
         <p className="text-sm text-muted-foreground" data-testid="text-today-count">
           {todayCount === 0
-            ? "Nothing to catch up on. Start whenever it suits you."
-            : `${todayCount} microdose${todayCount > 1 ? "s" : ""} taken today on this device.`}
+            ? t("Nothing to catch up on. Start whenever it suits you.")
+            : t(todayCount === 1 ? "{count} microdose taken today on this device." : "{count} microdoses taken today on this device.", { count: todayCount })}
         </p>
       </section>
 
       <section className="rise rise-1 space-y-4" aria-labelledby="mood-h">
-        <h2 id="mood-h" className="text-2xl font-light">How are you arriving?</h2>
+        <h2 id="mood-h" className="text-2xl font-light">{t("How are you arriving?")}</h2>
         <div role="radiogroup" aria-labelledby="mood-h" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {MOODS.map((m) => (
             <button
@@ -65,7 +68,7 @@ export default function Today() {
             </button>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">Your choice only picks a practice. It isn't saved.</p>
+        <p className="text-xs text-muted-foreground">{t("Your choice only picks a practice. It isn't saved.")}</p>
 
         {suggestion && (
           <div key={suggestion.id} className="rise">
@@ -77,7 +80,7 @@ export default function Today() {
             >
               <PillarMark pillars={suggestion.pillars} size={52} />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs uppercase tracking-[0.16em] text-[hsl(var(--p))]">Suggested for now</span>
+                <span className="block text-xs uppercase tracking-[0.16em] text-[hsl(var(--p))]">{t("Suggested for now")}</span>
                 <span className="block font-display text-2xl">{suggestion.name}</span>
                 <span className="block text-sm text-foreground/70">{suggestion.when}</span>
               </span>
@@ -91,9 +94,9 @@ export default function Today() {
 
       <section className="rise rise-2 space-y-4" aria-labelledby="plan-h">
         <div className="flex items-baseline justify-between">
-          <h2 id="plan-h" className="text-2xl font-light">Today's plan</h2>
+          <h2 id="plan-h" className="text-2xl font-light">{t("Today's plan")}</h2>
           <Link href="/week" className="text-sm text-muted-foreground underline-offset-4 hover:underline" data-testid="link-see-week">
-            The week
+            {t("The week")}
           </Link>
         </div>
         <div className="relative overflow-hidden rounded-[2rem] bg-primary p-6 text-primary-foreground md:p-8">
@@ -108,14 +111,14 @@ export default function Today() {
               data-testid="link-start-plan"
               className="mt-2 inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-transform hover:-translate-y-0.5"
             >
-              Start {planPractice.name} <ArrowRight className="h-4 w-4" />
+              {t("Start {name}", { name: planPractice.name })} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
       <section className="rise rise-3 space-y-4" aria-labelledby="pillars-h">
-        <h2 id="pillars-h" className="text-2xl font-light">The three pillars</h2>
+        <h2 id="pillars-h" className="text-2xl font-light">{t("The three pillars")}</h2>
         <div className="grid gap-3 md:grid-cols-[1.2fr_1fr_1fr]">
           {["calm", "perspective", "flow"].map((id) => (
             <PracticeCard key={id} practice={getPractice(id)!} />

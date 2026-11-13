@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
-import { PILLARS, type Pillar, type Practice } from "@/lib/content";
+import { type Pillar, type Practice } from "@/lib/content";
+import { useContent, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function PillarTag({ pillar, className }: { pillar: Pillar; className?: string }) {
+  const { PILLARS } = useContent();
   return (
     <span
       className={cn(
@@ -41,6 +43,7 @@ export function PillarMark({ pillars, size = 44 }: { pillars: Pillar[]; size?: n
 }
 
 export function PracticeCard({ practice, footer }: { practice: Practice; footer?: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <Link
       href={`/practice/${practice.id}`}
@@ -63,7 +66,7 @@ export function PracticeCard({ practice, footer }: { practice: Practice; footer?
         </div>
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:translate-x-0.5">
           <ArrowRight className="h-4 w-4" />
-          <span className="sr-only">Start {practice.name}</span>
+          <span className="sr-only">{t("Start {name}", { name: practice.name })}</span>
         </span>
       </div>
       {footer}
@@ -82,12 +85,12 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow: string; titl
 }
 
 export function LocalNotice({ className }: { className?: string }) {
+  const { t } = useLanguage();
   return (
     <p className={cn("text-xs leading-relaxed text-muted-foreground", className)} data-testid="text-local-notice">
-      Review demo. Activity is saved only in this browser's local storage, is never sent anywhere, and is not seen or monitored by
-      Raul Rojas. Not emergency care.{" "}
+      {t("Review demo. Activity is saved only in this browser's local storage, is never sent anywhere, and is not seen or monitored by Raul Rojas. Not emergency care.")}{" "}
       <Link href="/about" className="underline underline-offset-2 hover:text-foreground">
-        Support and details
+        {t("Support and details")}
       </Link>
     </p>
   );

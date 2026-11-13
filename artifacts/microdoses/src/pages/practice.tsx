@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, Check, Pause, Play, RotateCcw, X } from "lucide-react";
-import { CHECKIN_SCALE, getPractice } from "@/lib/content";
+import { useContent, useLanguage } from "@/lib/i18n";
 import { addSession } from "@/lib/store";
 import { PillarTag, PillarMark } from "@/components/bits";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 type Phase = "before" | "steps" | "after" | "done";
 
 function Breather() {
+  const { t: tr } = useLanguage();
   const [running, setRunning] = useState(false);
   const [t, setT] = useState(0); // seconds elapsed
   const CYCLE = 10;
@@ -38,11 +39,11 @@ function Breather() {
           }}
         />
         <p className="relative text-center font-display text-lg italic" aria-live="polite" data-testid="text-breath-phase">
-          {label}
+          {tr(label)}
         </p>
       </div>
       <p className="text-xs text-muted-foreground" data-testid="text-breath-count">
-        {breaths} of 3 breaths
+        {tr("{count} of 3 breaths", { count: breaths })}
       </p>
       <div className="flex gap-2">
         <button
@@ -53,7 +54,7 @@ function Breather() {
           className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--calm))] px-4 py-2 text-sm text-primary-foreground transition-opacity disabled:opacity-40"
         >
           {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          {running ? "Pause" : t === 0 ? "Start guide" : "Resume"}
+          {tr(running ? "Pause" : t === 0 ? "Start guide" : "Resume")}
         </button>
         <button
           type="button"
@@ -64,10 +65,10 @@ function Breather() {
           data-testid="button-breath-reset"
           className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm"
         >
-          <RotateCcw className="h-4 w-4" /> Reset
+          <RotateCcw className="h-4 w-4" /> {tr("Reset")}
         </button>
       </div>
-      <p className="max-w-xs text-center text-xs text-muted-foreground">The guide is optional. Breathe at whatever pace feels comfortable.</p>
+      <p className="max-w-xs text-center text-xs text-muted-foreground">{tr("The guide is optional. Breathe at whatever pace feels comfortable.")}</p>
     </div>
   );
 }
@@ -87,12 +88,14 @@ function CheckIn({
   onSkip: () => void;
   cta: string;
 }) {
+  const { t } = useLanguage();
+  const { CHECKIN_SCALE } = useContent();
   return (
     <div className="rise space-y-6">
       <div className="space-y-2">
-        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Optional check-in</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("Optional check-in")}</p>
         <h2 className="text-3xl font-light">{title}</h2>
-        <p className="text-sm text-muted-foreground">One tap, saved only on this device. Skipping is completely fine.</p>
+        <p className="text-sm text-muted-foreground">{t("One tap, saved only on this device. Skipping is completely fine.")}</p>
       </div>
       <div role="radiogroup" aria-label={title} className="grid grid-cols-5 gap-2">
         {CHECKIN_SCALE.map((s) => (
@@ -128,7 +131,7 @@ function CheckIn({
           {cta} <ArrowRight className="h-4 w-4" />
         </button>
         <button type="button" onClick={onSkip} data-testid="button-checkin-skip" className="rounded-full px-4 py-2.5 text-sm text-muted-foreground underline-offset-4 hover:underline">
-          Skip
+          {t("Skip")}
         </button>
       </div>
     </div>
@@ -136,6 +139,8 @@ function CheckIn({
 }
 
 export default function PracticePage() {
+  const { t } = useLanguage();
+  const { getPractice } = useContent();
   const { id } = useParams<{ id: string }>();
   const practice = getPractice(id ?? "");
   const [, navigate] = useLocation();
@@ -146,11 +151,11 @@ export default function PracticePage() {
   const headingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (practice) document.title = `${practice.name} · Microdoses of Well-being`;
+    if (practice) document.title = `${practice.name} · ${t("Microdoses of Well-being")}`;
     return () => {
-      document.title = "Microdoses of Well-being";
+      document.title = t("Microdoses of Well-being");
     };
-  }, [practice]);
+  }, [practice, t]);
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -167,9 +172,9 @@ export default function PracticePage() {
   if (!practice) {
     return (
       <div className="mx-auto max-w-md space-y-4 py-20 text-center">
-        <h1 className="text-3xl font-light">That practice isn't here</h1>
+        <h1 className="text-3xl font-light">{t("That practice isn't here")}</h1>
         <Link href="/practices" className="inline-block rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">
-          Browse practices
+          {t("Browse practices")}
         </Link>
       </div>
     );
@@ -205,9 +210,9 @@ export default function PracticePage() {
           href="/"
           data-testid="button-exit-session"
           className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3.5 py-2 text-sm"
-          aria-label="Exit practice without saving"
+          aria-label={t("Exit practice without saving")}
         >
-          <X className="h-4 w-4" /> Exit
+          <X className="h-4 w-4" /> {t("Exit")}
         </Link>
       </div>
 
@@ -227,10 +232,10 @@ export default function PracticePage() {
       <div ref={headingRef} tabIndex={-1} className="flex-1 outline-none">
         {phase === "before" && (
           <CheckIn
-            title="Before you begin, how do you feel?"
+            title={t("Before you begin, how do you feel?")}
             value={before}
             onPick={setBefore}
-            cta="Begin"
+            cta={t("Begin")}
             onContinue={() => setPhase("steps")}
             onSkip={() => {
               setBefore(undefined);
@@ -242,7 +247,7 @@ export default function PracticePage() {
         {phase === "steps" && (
           <div key={step} className="rise space-y-6">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground" data-testid="text-step-counter">
-              Step {step + 1} of {total}
+              {t("Step {step} of {total}", { step: step + 1, total })}
             </p>
             <h2 className="text-4xl font-light leading-tight md:text-5xl" data-testid="text-step-title">
               {s.title}
@@ -257,10 +262,10 @@ export default function PracticePage() {
 
         {phase === "after" && (
           <CheckIn
-            title="And now, how do you feel?"
+            title={t("And now, how do you feel?")}
             value={after}
             onPick={setAfter}
-            cta="Finish"
+            cta={t("Finish")}
             onContinue={() => finish(after)}
             onSkip={() => finish(undefined)}
           />
@@ -271,16 +276,16 @@ export default function PracticePage() {
             <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[hsl(var(--ps))] text-[hsl(var(--p))]">
               <Check className="h-8 w-8" />
             </span>
-            <h2 className="text-4xl font-light">Microdose taken.</h2>
+            <h2 className="text-4xl font-light">{t("Microdose taken.")}</h2>
             <p className="mx-auto max-w-sm text-muted-foreground">
-              Whatever you noticed is enough. It's saved to your progress on this device.
+              {t("Whatever you noticed is enough. It's saved to your progress on this device.")}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link href="/" data-testid="link-done-today" className="rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">
-                Back to today
+                {t("Back to today")}
               </Link>
               <Link href="/progress" data-testid="link-done-progress" className="rounded-full border border-border bg-card px-5 py-2.5 text-sm">
-                See progress
+                {t("See progress")}
               </Link>
             </div>
           </div>
@@ -295,7 +300,7 @@ export default function PracticePage() {
             data-testid="button-step-back"
             className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm hover:bg-muted"
           >
-            <ArrowLeft className="h-4 w-4" /> Back
+            <ArrowLeft className="h-4 w-4" /> {t("Back")}
           </button>
           <div className="flex gap-1.5">{practice.pillars.map((p) => <PillarTag key={p} pillar={p} className="hidden sm:inline-flex" />)}</div>
           <button
@@ -304,7 +309,7 @@ export default function PracticePage() {
             data-testid="button-step-next"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground"
           >
-            {step < total - 1 ? "Next" : "Complete"} <ArrowRight className="h-4 w-4" />
+            {t(step < total - 1 ? "Next" : "Complete")} <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       )}
