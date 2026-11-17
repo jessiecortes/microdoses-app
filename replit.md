@@ -33,7 +33,9 @@ A mobile-first wellbeing companion based on psychologist Raul Rojas's Calm, Pers
 
 ## Product
 
-Guided Calm, Perspective, and Flow practices; optional before-and-after check-ins; the seven-day practice plan; local practice history; and method and support information.
+Guided Calm, Perspective, and Flow practices; optional before-and-after check-ins and journal notes; the seven-day practice plan; local practice history; and method and support information.
+
+- Journaling is optional and tied to a practice, not a feedback channel to Raul. Notes are saved only in the browser when a practice finishes, with add/edit/delete controls in Progress. Explain shared-device visibility and lack of backups; do not describe this demo as a secure clinical record.
 
 ## User preferences
 

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, Check, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { addSession } from "@/lib/store";
 import { PillarTag, PillarMark } from "@/components/bits";
 import { cn } from "@/lib/utils";
+import { JournalField } from "@/components/journal";
 
 type Phase = "before" | "steps" | "after" | "done";
 
@@ -80,6 +81,7 @@ function CheckIn({
   onContinue,
   onSkip,
   cta,
+  children,
 }: {
   title: string;
   value?: number;
@@ -87,6 +89,7 @@ function CheckIn({
   onContinue: () => void;
   onSkip: () => void;
   cta: string;
+  children?: ReactNode;
 }) {
   const { t } = useLanguage();
   const { CHECKIN_SCALE } = useContent();
@@ -120,6 +123,7 @@ function CheckIn({
           </button>
         ))}
       </div>
+      {children}
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
@@ -148,6 +152,8 @@ export default function PracticePage() {
   const [step, setStep] = useState(0);
   const [before, setBefore] = useState<number>();
   const [after, setAfter] = useState<number>();
+  const [journal, setJournal] = useState("");
+  const [saveError, setSaveError] = useState(false);
   const headingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -181,8 +187,13 @@ export default function PracticePage() {
   }
 
   const finish = (afterVal?: number) => {
-    addSession({ practiceId: practice.id, before, after: afterVal });
-    setPhase("done");
+    try {
+      addSession({ practiceId: practice.id, before, after: afterVal, journal: journal.trim() || undefined });
+      setSaveError(false);
+      setPhase("done");
+    } catch {
+      setSaveError(true);
+    }
   };
 
   const total = practice.steps.length;
@@ -241,7 +252,10 @@ export default function PracticePage() {
               setBefore(undefined);
               setPhase("steps");
             }}
-          />
+          >
+            <JournalField value={journal} onChange={setJournal} />
+            <p className="text-xs text-muted-foreground">{t("Your note is saved with your progress only when you finish the practice. Leaving now discards it. You can also add a note later in Progress.")}</p>
+          </CheckIn>
         )}
 
         {phase === "steps" && (
@@ -290,6 +304,7 @@ export default function PracticePage() {
             </div>
           </div>
         )}
+        {saveError && <p role="alert" className="mt-4 text-sm text-destructive">{t("Couldn't save in this browser. Your text is still here. Please try again or copy it somewhere safe.")}</p>}
       </div>
 
       {phase === "steps" && (

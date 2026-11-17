@@ -6,6 +6,7 @@ export interface SessionRecord {
   completedAt: string;
   before?: number;
   after?: number;
+  journal?: string;
 }
 
 const KEY = "microdoses.demo.v1";
@@ -26,12 +27,9 @@ function read(): State {
 let state: State = typeof window !== "undefined" ? read() : { sessions: [] };
 
 function write(next: State) {
+  // Never report a journal as saved if the browser rejected persistence.
+  localStorage.setItem(KEY, JSON.stringify(next));
   state = next;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* storage unavailable: keep in memory */
-  }
   listeners.forEach((l) => l());
 }
 
@@ -64,11 +62,15 @@ export function addSession(r: Omit<SessionRecord, "id" | "completedAt">) {
 }
 
 export function clearSessions() {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    /* ignore */
-  }
+  localStorage.removeItem(KEY);
   state = { sessions: [] };
   listeners.forEach((l) => l());
+}
+
+export function updateJournal(id: string, journal: string) {
+  write({
+    sessions: state.sessions.map((session) =>
+      session.id === id ? { ...session, journal: journal.trim().slice(0, 2000) || undefined } : session,
+    ),
+  });
 }

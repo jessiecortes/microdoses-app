@@ -44,7 +44,7 @@ export default function About() {
         <div className="space-y-2">
           <h2 className="text-2xl font-light">{t("About this demo")}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("This is a review version. There are no accounts and no server. Completed practices and optional check-ins are stored only in your browser's local storage on this device. Nothing is shared with or seen by Raul Rojas, and no free-text notes are ever collected.")}
+            {t("This is a review version, not a secure clinical record. Completed practices, optional check-ins and journal notes are stored only in this browser on this device. Nothing is sent to or monitored by Raul Rojas. Anyone with access to this browser could read your entries. Avoid identifying or sensitive details, especially on shared devices. Clearing browser data removes your entries; they are not backed up.")}
           </p>
         </div>
         <div className="space-y-2">

@@ -17,6 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
+import { SavedJournal } from "@/components/journal";
 
 export default function Progress() {
   const { t, locale } = useLanguage();
@@ -106,7 +107,7 @@ export default function Progress() {
               <AlertDialogHeader>
                 <AlertDialogTitle className="font-display text-2xl font-light">{t("Clear this device's history?")}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  {t("All {count} saved microdoses and check-ins will be removed from this browser. This can't be undone.", { count: stats.total })}
+                  {t("All {count} saved microdoses, check-ins and journal notes will be removed from this browser. This can't be undone.", { count: stats.total })}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -114,9 +115,14 @@ export default function Progress() {
                 <AlertDialogAction
                   className="rounded-full bg-destructive text-destructive-foreground hover:bg-destructive/90"
                   data-testid="button-clear-confirm"
-                  onClick={() => {
-                    clearSessions();
-                    toast({ title: t("Local history cleared") });
+                  onClick={(event) => {
+                    try {
+                      clearSessions();
+                      toast({ title: t("Local history cleared") });
+                    } catch {
+                      event.preventDefault();
+                      toast({ title: t("Couldn't clear history. Please try again."), variant: "destructive" });
+                    }
                   }}
                 >
                   {t("Clear history")}
@@ -130,7 +136,8 @@ export default function Progress() {
             const p = getPractice(s.practiceId);
             const d = new Date(s.completedAt);
             return (
-              <li key={s.id} className="flex items-center gap-4 px-5 py-4" data-testid={`row-session-${s.id}`}>
+              <li key={s.id} className="px-5 py-4" data-testid={`row-session-${s.id}`}>
+                <div className="flex items-center gap-4">
                 <PillarMark pillars={p?.pillars ?? ["calm"]} size={30} />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{p?.name ?? t("Practice")}</p>
@@ -144,6 +151,8 @@ export default function Progress() {
                     {label(s.before) ?? t("skipped")} <span aria-label={t("to")}>→</span> {label(s.after) ?? t("skipped")}
                   </p>
                 )}
+                </div>
+                <SavedJournal session={s} />
               </li>
             );
           })}
