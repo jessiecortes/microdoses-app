@@ -34,7 +34,6 @@ export function PillarMark({ pillars, size = 44 }: { pillars: Pillar[]; size?: n
             left: i === 0 ? 0 : size * 0.28,
             top: i === 0 ? 0 : size * 0.28,
             background: i === 0 ? "hsl(var(--p) / .85)" : "hsl(var(--p) / .55)",
-            mixBlendMode: "multiply",
           }}
         />
       ))}
@@ -48,7 +47,7 @@ export function PracticeCard({ practice, footer }: { practice: Practice; footer?
     <Link
       href={`/practice/${practice.id}`}
       data-testid={`card-practice-${practice.id}`}
-      className="group flex h-full flex-col gap-4 rounded-3xl border border-card-border bg-card/80 p-5 shadow-sm backdrop-blur transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex h-full flex-col gap-4 rounded-3xl border border-card-border bg-card/85 p-5 transition-colors duration-200 hover:border-primary/30 hover:bg-card"
     >
       <div className="flex items-start justify-between gap-3">
         <PillarMark pillars={practice.pillars} />
@@ -64,7 +63,7 @@ export function PracticeCard({ practice, footer }: { practice: Practice; footer?
             <PillarTag key={p} pillar={p} />
           ))}
         </div>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:translate-x-0.5">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
           <ArrowRight className="h-4 w-4" />
           <span className="sr-only">{t("Start {name}", { name: practice.name })}</span>
         </span>
@@ -78,7 +77,7 @@ export function PageHeader({ eyebrow, title, children }: { eyebrow: string; titl
   return (
     <header className="rise mb-8 space-y-3">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</p>
-      <h1 className="text-4xl font-light leading-[1.05] md:text-5xl">{title}</h1>
+      <h1 className="text-[2rem] font-light leading-[1.1] min-[380px]:text-4xl md:text-5xl">{title}</h1>
       {children && <div className="max-w-xl text-base leading-relaxed text-muted-foreground">{children}</div>}
     </header>
   );
@@ -89,7 +88,7 @@ export function LocalNotice({ className }: { className?: string }) {
   return (
     <p className={cn("text-xs leading-relaxed text-muted-foreground", className)} data-testid="text-local-notice">
       {t("Review demo. Activity is saved only in this browser's local storage, is never sent anywhere, and is not seen or monitored by Raul Rojas. Not emergency care.")}{" "}
-      <Link href="/about" className="underline underline-offset-2 hover:text-foreground">
+      <Link href="/about" className="underline underline-offset-2 hover:text-foreground inline-block py-1">
         {t("Support and details")}
       </Link>
     </p>

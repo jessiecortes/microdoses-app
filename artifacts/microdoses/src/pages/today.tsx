@@ -28,12 +28,12 @@ export default function Today() {
   const suggestion = picked ? getPractice(picked.practiceId || plan.practiceId) : undefined;
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-10 md:space-y-12">
       <section className="rise space-y-3">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
           {plan.day} · {new Date().toLocaleDateString(locale, { month: "long", day: "numeric" })}
         </p>
-        <h1 className="text-[2.6rem] font-light leading-[1.02] md:text-6xl">
+        <h1 className="text-[2.1rem] font-light leading-[1.08] min-[380px]:text-[2.4rem] md:text-6xl">
           {t(greeting())}.
           <br />
           <span className="italic text-primary">{t("A minute is enough.")}</span>
@@ -57,14 +57,14 @@ export default function Today() {
               onClick={() => setMood(mood === m.id ? null : m.id)}
               data-testid={`button-mood-${m.id}`}
               className={cn(
-                "rounded-2xl border px-4 py-3.5 text-left transition-all duration-200",
+                "min-h-14 min-w-0 rounded-2xl border px-3.5 py-3 text-left transition-colors duration-200",
                 mood === m.id
-                  ? "border-primary bg-primary text-primary-foreground shadow-md"
-                  : "border-card-border bg-card/70 hover:-translate-y-0.5 hover:bg-card",
+                  ? "border-primary bg-primary/10 text-foreground"
+                  : "border-card-border bg-card/70 hover:bg-card",
               )}
             >
               <span className="block text-[15px] font-medium">{m.label}</span>
-              <span className={cn("block text-xs", mood === m.id ? "text-primary-foreground/75" : "text-muted-foreground")}>{m.hint}</span>
+              <span className={cn("block text-xs", mood === m.id ? "text-foreground/70" : "text-muted-foreground")}>{m.hint}</span>
             </button>
           ))}
         </div>
@@ -75,16 +75,16 @@ export default function Today() {
             <Link
               href={`/practice/${suggestion.id}`}
               data-testid="link-suggested-practice"
-              className={`pillar-${suggestion.pillars[0]} group flex items-center gap-4 rounded-3xl p-5 transition-transform duration-300 hover:-translate-y-0.5`}
+              className={`pillar-${suggestion.pillars[0]} group flex items-center gap-4 rounded-3xl p-4 sm:p-5`}
               style={{ background: "hsl(var(--ps))" }}
             >
               <PillarMark pillars={suggestion.pillars} size={52} />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs uppercase tracking-[0.16em] text-[hsl(var(--p))]">{t("Suggested for now")}</span>
-                <span className="block font-display text-2xl">{suggestion.name}</span>
+                <span className="block font-display text-xl sm:text-2xl">{suggestion.name}</span>
                 <span className="block text-sm text-foreground/70">{suggestion.when}</span>
               </span>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:translate-x-1">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground ">
                 <ArrowRight className="h-5 w-5" />
               </span>
             </Link>
@@ -93,23 +93,21 @@ export default function Today() {
       </section>
 
       <section className="rise rise-2 space-y-4" aria-labelledby="plan-h">
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-baseline justify-between gap-3">
           <h2 id="plan-h" className="text-2xl font-light">{t("Today's plan")}</h2>
-          <Link href="/week" className="text-sm text-muted-foreground underline-offset-4 hover:underline" data-testid="link-see-week">
+          <Link href="/week" className="-my-2 py-2 text-sm text-muted-foreground underline-offset-4 hover:underline" data-testid="link-see-week">
             {t("The week")}
           </Link>
         </div>
-        <div className="relative overflow-hidden rounded-[2rem] bg-primary p-6 text-primary-foreground md:p-8">
-          <span aria-hidden className="drift absolute -right-16 -top-16 h-56 w-56 rounded-full" style={{ background: "hsl(var(--accent) / .45)" }} />
-          <span aria-hidden className="drift absolute -bottom-20 right-24 h-40 w-40 rounded-full" style={{ background: "hsl(var(--persp) / .5)", animationDelay: "-5s" }} />
+        <div className="relative overflow-hidden rounded-3xl bg-primary p-5 sm:p-6 text-primary-foreground md:p-8">
           <div className="relative max-w-md space-y-3">
-            <div className="flex gap-1.5">{plan.pillars.map((p) => <PillarTag key={p} pillar={p} />)}</div>
-            <h3 className="text-3xl font-light md:text-4xl" data-testid="text-today-plan">{plan.title}</h3>
+            <div className="flex flex-wrap gap-1.5">{plan.pillars.map((p) => <PillarTag key={p} pillar={p} />)}</div>
+            <h3 className="text-[1.75rem] font-light leading-tight md:text-4xl" data-testid="text-today-plan">{plan.title}</h3>
             <p className="text-primary-foreground/80">{plan.how}</p>
             <Link
               href={`/practice/${planPractice.id}`}
               data-testid="link-start-plan"
-              className="mt-2 inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-transform hover:-translate-y-0.5"
+              className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-opacity hover:opacity-90"
             >
               {t("Start {name}", { name: planPractice.name })} <ArrowRight className="h-4 w-4" />
             </Link>

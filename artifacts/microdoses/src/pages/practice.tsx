@@ -111,7 +111,7 @@ function CheckIn({
             data-testid={`button-checkin-${s.value}`}
             className={cn(
               "flex flex-col items-center gap-2 rounded-2xl border px-1 py-3 text-[11px] transition-all duration-200",
-              value === s.value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:-translate-y-0.5",
+              value === s.value ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:bg-muted",
             )}
           >
             <span
@@ -308,7 +308,7 @@ export default function PracticePage() {
       </div>
 
       {phase === "steps" && (
-        <div className="sticky bottom-4 mt-10 flex items-center justify-between gap-3 rounded-full border border-border bg-card/90 p-1.5 shadow-md backdrop-blur">
+        <div className="sticky mt-10 [bottom:max(1rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3 rounded-full border border-border bg-card/95 p-1.5 shadow-md">
           <button
             type="button"
             onClick={() => (step === 0 ? setPhase("before") : setStep(step - 1))}

@@ -13,9 +13,10 @@ export function LanguageSwitch() {
           aria-pressed={language === code}
           onClick={() => setLanguage(code)}
           data-testid={`language-${code}`}
-          className={`min-h-9 rounded-full px-3 transition-colors ${language === code ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+          className={`min-h-11 min-w-11 rounded-full px-3 transition-colors ${language === code ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
         >
-          {code === "en" ? "English" : "Español"}
+          <span className="sm:hidden" aria-hidden>{code.toUpperCase()}</span>
+          <span className="hidden sm:inline">{code === "en" ? "English" : "Español"}</span>
         </button>
       ))}
     </div>

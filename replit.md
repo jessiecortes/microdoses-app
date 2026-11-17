@@ -41,6 +41,8 @@ Guided Calm, Perspective, and Flow practices; optional before-and-after check-in
 
 The user is building this for psychologist Raul Rojas and his clients, based on the uploaded “Microdoses of Well-being” document.
 
+The mobile website should maintain a focused and serene experience: minimalist, neutral or soft tones (desaturated blues/greens), without distractions.
+
 ## Gotchas
 
 _Populate as you build — sharp edges, "always run X before Y" rules._
