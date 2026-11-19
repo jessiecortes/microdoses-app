@@ -44,7 +44,7 @@ export default function About() {
         <div className="space-y-2">
           <h2 className="text-2xl font-light">{t("About this demo")}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("This is a review version, not a secure clinical record. Completed practices, optional check-ins and journal notes are stored only in this browser on this device. Nothing is sent to or monitored by Raul Rojas. Anyone with access to this browser could read your entries. Avoid identifying or sensitive details, especially on shared devices. Clearing browser data removes your entries; they are not backed up.")}
+            {t("This is a review version, not a secure clinical record. Practices, check-ins and journal notes are saved in this browser. You can explicitly choose journal entries to share through your email app; nothing is sent automatically. Your email provider handles anything you share. Raul Rojas does not monitor this app or provide urgent help through it. Anyone with access to this browser could read your entries. Avoid identifying or sensitive details, especially on shared devices. Clearing browser data removes your entries; they are not backed up.")}
           </p>
         </div>
         <div className="space-y-2">

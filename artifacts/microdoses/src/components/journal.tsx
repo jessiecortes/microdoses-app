@@ -24,7 +24,7 @@ export function JournalField({ value, onChange }: { value: string; onChange: (va
         className="w-full resize-y rounded-2xl border border-border bg-background p-3 text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-primary"
       />
       <div className="flex items-start justify-between gap-3 text-xs text-muted-foreground">
-        <p id={`${id}-privacy`}>{t("Stored only in this browser, not sent to Raul. Anyone with access to this browser could read it. Avoid identifying details; this is not a secure clinical record.")}</p>
+        <p id={`${id}-privacy`}>{t("Saved in this browser. You can choose to share notes by email from Progress. Anyone with access to this browser could read them. Avoid identifying details; this is not a secure clinical record.")}</p>
         <span className="shrink-0 tabular-nums" aria-label={t("{count} of 2000 characters", { count: value.length })}>{value.length}/2000</span>
       </div>
     </div>

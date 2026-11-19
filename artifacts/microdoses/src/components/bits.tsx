@@ -87,7 +87,7 @@ export function LocalNotice({ className }: { className?: string }) {
   const { t } = useLanguage();
   return (
     <p className={cn("text-xs leading-relaxed text-muted-foreground", className)} data-testid="text-local-notice">
-      {t("Review demo. Activity is saved only in this browser's local storage, is never sent anywhere, and is not seen or monitored by Raul Rojas. Not emergency care.")}{" "}
+      {t("Review demo. Activity stays in this browser unless you choose to share journal entries by email. Raul Rojas does not monitor this app. Not emergency care.")}{" "}
       <Link href="/about" className="underline underline-offset-2 hover:text-foreground inline-block py-1">
         {t("Support and details")}
       </Link>

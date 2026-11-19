@@ -35,7 +35,8 @@ A mobile-first wellbeing companion based on psychologist Raul Rojas's Calm, Pers
 
 Guided Calm, Perspective, and Flow practices; optional before-and-after check-ins and journal notes; the seven-day practice plan; local practice history; and method and support information.
 
-- Journaling is optional and tied to a practice, not a feedback channel to Raul. Notes are saved only in the browser when a practice finishes, with add/edit/delete controls in Progress. Explain shared-device visibility and lack of backups; do not describe this demo as a secure clinical record.
+- Journaling is optional and tied to a practice. Notes are saved in the browser when a practice finishes, with add/edit/delete controls in Progress. Explain shared-device visibility and lack of backups; do not describe this demo as a secure clinical record.
+- Clients may explicitly select saved journal notes and type Raul's email address each time to open a draft in their chosen email application. Do not save the address, send automatically, imply delivery, or include unselected notes/check-ins. Large messages use copy/paste rather than silent truncation. Email is not a secure clinical messaging channel or urgent support.
 
 ## User preferences
 

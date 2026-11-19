@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { SavedJournal } from "@/components/journal";
+import { EmailJournals } from "@/components/email-journals";
 
 export default function Progress() {
   const { t, locale } = useLanguage();
@@ -93,6 +94,8 @@ export default function Progress() {
           ))}
         </div>
       </section>
+
+      <EmailJournals sessions={sessions} />
 
       <section className="rise rise-3 space-y-3">
         <div className="flex items-center justify-between">
