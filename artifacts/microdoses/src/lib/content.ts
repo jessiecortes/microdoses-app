@@ -185,6 +185,7 @@ export const MOODS: Mood[] = [
   { id: "scattered", label: "Scattered", hint: "On autopilot, hard to land", practiceId: "flow" },
   { id: "pressured", label: "Under pressure", hint: "A lot is being asked of me", practiceId: "pressure-pause" },
   { id: "short", label: "Short on time", hint: "I only have a moment", practiceId: "three-breaths" },
+  { id: "good", label: "Feeling good", hint: "I want to notice this moment", practiceId: "sensory-recharge" },
   { id: "okay", label: "Okay, just here", hint: "Show me today's practice", practiceId: "" },
 ];
 

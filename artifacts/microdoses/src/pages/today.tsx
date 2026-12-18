@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { todayIndex } from "@/lib/content";
 import { useContent, useLanguage } from "@/lib/i18n";
 import { useSessions } from "@/lib/store";
@@ -20,6 +20,13 @@ export default function Today() {
   const plan = WEEK[todayIndex()];
   const planPractice = getPractice(plan.practiceId)!;
   const [mood, setMood] = useState<string | null>(null);
+  const [showWelcome, setShowWelcome] = useState(() => {
+    try {
+      return localStorage.getItem("microdoses.welcome.dismissed") !== "true";
+    } catch {
+      return true;
+    }
+  });
   const sessions = useSessions();
   const todayStr = new Date().toDateString();
   const todayCount = sessions.filter((s) => new Date(s.completedAt).toDateString() === todayStr).length;
@@ -44,6 +51,37 @@ export default function Today() {
             : t(todayCount === 1 ? "{count} microdose taken today on this device." : "{count} microdoses taken today on this device.", { count: todayCount })}
         </p>
       </section>
+
+      {showWelcome && (
+        <section className="rise rounded-3xl border border-card-border bg-card/85 p-5 sm:p-6" aria-labelledby="welcome-title" data-testid="section-welcome">
+          <div className="flex items-start gap-4">
+            <div className="min-w-0 flex-1 space-y-2">
+              <h2 id="welcome-title" className="font-display text-2xl font-light">{t("Welcome to Microdoses")}</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("Brief practices for everyday wellbeing—whether you feel stressed, steady, or good. This app is not only for hard moments.")}
+              </p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("Choose how you are arriving or skip it. Try a short practice, then check in or journal only if you want. Your choice suggests a practice; it does not label you or save your mood.")}
+              </p>
+              <Link href="/about" className="inline-flex min-h-11 items-center py-2 text-sm text-primary underline underline-offset-4" data-testid="link-welcome-about">
+                {t("Learn how it works")}
+              </Link>
+            </div>
+            <button
+              type="button"
+              aria-label={t("Dismiss introduction")}
+              className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
+              onClick={() => {
+                setShowWelcome(false);
+                try { localStorage.setItem("microdoses.welcome.dismissed", "true"); } catch { /* Keep this visit uncluttered. */ }
+              }}
+              data-testid="button-dismiss-welcome"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </section>
+      )}
 
       <section className="rise rise-1 space-y-4" aria-labelledby="mood-h">
         <h2 id="mood-h" className="text-2xl font-light">{t("How are you arriving?")}</h2>

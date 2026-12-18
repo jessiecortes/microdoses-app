@@ -11,6 +11,22 @@ export default function About() {
         {t('Microdoses of Well-being offers brief practices, usually one to two minutes, to reconnect with your body, your thoughts and your everyday life. Here, "microdose" simply means a brief wellbeing practice.')}
       </PageHeader>
 
+      <section className="rise rounded-3xl border border-card-border bg-card/85 p-5 sm:p-7" aria-labelledby="orientation-h" data-testid="section-orientation">
+        <h2 id="orientation-h" className="font-display text-2xl font-light">{t("For good days and hard days")}</h2>
+        <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
+          {t("The aim is to make a little room to notice your body, thoughts, and everyday moments. You do not need to be distressed to use a practice; you can also pause to enjoy or appreciate something that is already going well.")}
+        </p>
+        <h3 className="mt-6 text-lg font-medium">{t("A simple way to begin")}</h3>
+        <ol className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/80">
+          <li><strong>{t("1. Choose or skip:")}</strong> {t("Pick how you are arriving, including feeling good, or skip the mood prompt. It only suggests a practice and is not saved.")}</li>
+          <li><strong>{t("2. Try a practice:")}</strong> {t("Choose a short guided practice from Today, Practices, or the weekly plan. Follow it at your own pace; you can stop at any time.")}</li>
+          <li><strong>{t("3. Reflect if you want:")}</strong> {t("Optional check-ins and journal notes are not tests or scores. Progress is a quiet record, not a target.")}</li>
+        </ol>
+        <p className="mt-4 text-xs text-muted-foreground">
+          {t("These practices are invitations for everyday wellbeing, not a diagnosis or treatment.")}
+        </p>
+      </section>
+
       <section id="support" className="rise rise-1 rounded-[2rem] border-2 border-[hsl(var(--destructive)/.35)] bg-card p-6 md:p-8" aria-labelledby="support-h" data-testid="section-support">
         <h2 id="support-h" className="text-2xl font-light">{t("If you need support now")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t("This app is not emergency care and no one monitors it.")}</p>

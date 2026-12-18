@@ -44,6 +44,8 @@ The user is building this for psychologist Raul Rojas and his clients, based on 
 
 The mobile website should maintain a focused and serene experience: minimalist, neutral or soft tones (desaturated blues/greens), without distractions.
 
+The app is for everyday wellbeing, not only difficult moods. Keep the Today mood prompt optional and include positive states; orient first-time users to the purpose, available practices, and optional nature of reflection.
+
 ## Gotchas
 
 _Populate as you build — sharp edges, "always run X before Y" rules._
