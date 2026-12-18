@@ -51,8 +51,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const title = value.t("Microdoses of Well-being");
     document.title = title;
     const description = language === "es"
-      ? "Prácticas breves de bienestar: Calma, Perspectiva y Fluir, basadas en el enfoque del psicólogo Raul Rojas. Demo para revisión; los datos permanecen en tu dispositivo."
-      : "Brief wellbeing practices: Calm, Perspective and Flow, from psychologist Raul Rojas's framework. Review demo; saves stay on your device.";
+      ? "Prácticas breves de bienestar basadas en Calma, Perspectiva y Fluir. Demo para revisión; los datos permanecen en tu dispositivo."
+      : "Brief wellbeing practices based on Calm, Perspective and Flow. Review demo; saves stay on your device.";
     document.querySelectorAll<HTMLMetaElement>('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach((meta) => { meta.content = description; });
     document.querySelectorAll<HTMLMetaElement>('meta[property="og:title"],meta[name="twitter:title"]').forEach((meta) => { meta.content = title; });
   }, [language, value]);

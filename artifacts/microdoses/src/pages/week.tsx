@@ -16,7 +16,7 @@ export default function Week() {
   return (
     <div>
       <PageHeader eyebrow={t("Weekly plan")} title={t("One gentle theme for each day.")}>
-        {t("A rhythm suggested by Raul Rojas. Follow it, skip around, or ignore it entirely. Missed days don't count against anything.")}
+        {t("A suggested rhythm for the week. Follow it, skip around, or ignore it entirely. Missed days don't count against anything.")}
       </PageHeader>
 
       <div role="tablist" aria-label={t("Days of the week")} className="rise rise-1 mb-6 grid grid-cols-7 gap-1.5">

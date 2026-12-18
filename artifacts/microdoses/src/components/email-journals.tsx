@@ -21,7 +21,7 @@ export function EmailJournals({ sessions }: { sessions: SessionRecord[] }) {
         data-testid="button-email-journals"
       >
         <Mail className="h-5 w-5 shrink-0" aria-hidden />
-        <span className="flex-1 font-medium">{t("Email journal entries to Raul")}</span>
+        <span className="flex-1 font-medium">{t("Email selected journal entries")}</span>
         <span aria-hidden>{open ? "−" : "+"}</span>
       </button>
       {open && <JournalEmailComposer journals={journals} />}
@@ -44,7 +44,7 @@ function JournalEmailComposer({ journals }: { journals: SessionRecord[] }) {
   const practiceName = (practiceId: string) => getPractice(practiceId)?.name ?? t("Practice");
   const subject = t("My journal entries — Microdoses of Well-being");
   const body = journalEmailBody(selected, {
-    introduction: t("Hello Raul,\n\nI chose to share these journal entries with you."),
+    introduction: t("Hello,\n\nI chose to share these journal entries with you."),
     locale,
     practiceName,
   });
@@ -74,7 +74,7 @@ function JournalEmailComposer({ journals }: { journals: SessionRecord[] }) {
 
   return (
     <div id="email-journals-panel" className="mt-4 space-y-5 border-t border-border pt-5">
-      <p className="text-sm text-muted-foreground">{t("Choose only the notes you want to share. Enter the email address Raul gave you each time; we do not save or verify it.")}</p>
+      <p className="text-sm text-muted-foreground">{t("Choose only the notes you want to share. Enter the recipient's email address each time; we do not save or verify it.")}</p>
       <fieldset className="space-y-2">
         <legend className="mb-2 text-sm font-medium">{t("Choose journal entries")}</legend>
         <div className="flex flex-wrap gap-4 text-sm">
@@ -103,7 +103,7 @@ function JournalEmailComposer({ journals }: { journals: SessionRecord[] }) {
       </fieldset>
 
       <div className="space-y-2">
-        <label htmlFor={`${id}-recipient`} className="block text-sm font-medium">{t("Confirm Raul's email address")}</label>
+        <label htmlFor={`${id}-recipient`} className="block text-sm font-medium">{t("Confirm recipient email address")}</label>
         <input
           id={`${id}-recipient`}
           type="email"

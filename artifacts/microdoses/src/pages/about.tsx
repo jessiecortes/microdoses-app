@@ -40,7 +40,7 @@ export default function About() {
       <section className="rise rise-2 space-y-4">
         <h2 className="text-2xl font-light">{t("The method")}</h2>
         <p className="max-w-xl text-muted-foreground">
-          {t("The framework of three pillars is by psychologist Raul Rojas. The clinical content in this demo is awaiting his review and approval.")}
+          {t("The practices use three pillars: Calm, Perspective and Flow. The content in this demo has not been clinically reviewed.")}
         </p>
         <div className="grid gap-3 md:grid-cols-3">
           {(Object.keys(PILLARS) as Pillar[]).map((p) => (
@@ -60,7 +60,7 @@ export default function About() {
         <div className="space-y-2">
           <h2 className="text-2xl font-light">{t("About this demo")}</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("This is a review version, not a secure clinical record. Practices, check-ins and journal notes are saved in this browser. You can explicitly choose journal entries to share through your email app; nothing is sent automatically. Your email provider handles anything you share. Raul Rojas does not monitor this app or provide urgent help through it. Anyone with access to this browser could read your entries. Avoid identifying or sensitive details, especially on shared devices. Clearing browser data removes your entries; they are not backed up.")}
+            {t("This is a review version, not a secure clinical record. Practices, check-ins and journal notes are saved in this browser. You can explicitly choose journal entries to share through your email app; nothing is sent automatically. Your email provider handles anything you share. This app is not monitored and cannot provide urgent help. Anyone with access to this browser could read your entries. Avoid identifying or sensitive details, especially on shared devices. Clearing browser data removes your entries; they are not backed up.")}
           </p>
         </div>
         <div className="space-y-2">

@@ -65,7 +65,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="space-y-4">
           <LanguageSwitch />
           <p className="text-[11px] leading-relaxed text-muted-foreground">
-            {t("A framework by psychologist Raul Rojas. Review demo; saves stay on this device.")}
+            {t("Three-pillar wellbeing practices. Review demo; saves stay on this device.")}
           </p>
         </div>
       </aside>
