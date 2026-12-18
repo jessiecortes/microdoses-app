@@ -13,8 +13,8 @@ export default function Practices() {
   const list = f === "all" ? PRACTICES : PRACTICES.filter((p) => p.pillars.includes(f));
   return (
     <div>
-      <PageHeader eyebrow={t("Library")} title={t("Small practices, one to two minutes.")}>
-        {t("Each microdose is a brief wellbeing practice built from three pillars. Shorter variations recombine the same steps; nothing extra is added.")}
+      <PageHeader eyebrow={t("Library")} title={t("Choose a short practice.")}>
+        {t("Choose a pillar to narrow the list, or leave All selected to see every practice. Open any practice to read the steps before you begin.")}
       </PageHeader>
       <div role="group" aria-label={t("Filter by pillar")} className="rise rise-1 mb-4 flex flex-wrap gap-2">
         {FILTERS.map((k) => (

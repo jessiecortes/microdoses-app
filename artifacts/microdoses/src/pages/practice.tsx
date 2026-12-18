@@ -98,7 +98,7 @@ function CheckIn({
       <div className="space-y-2">
         <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("Optional check-in")}</p>
         <h2 className="text-3xl font-light">{title}</h2>
-        <p className="text-sm text-muted-foreground">{t("One tap, saved only on this device. Skipping is completely fine.")}</p>
+        <p className="text-sm text-muted-foreground">{t("This check-in is optional. Choose a rating and continue, or skip it to keep going without saving one.")}</p>
       </div>
       <div role="radiogroup" aria-label={title} className="grid grid-cols-5 gap-2">
         {CHECKIN_SCALE.map((s) => (
@@ -134,8 +134,8 @@ function CheckIn({
         >
           {cta} <ArrowRight className="h-4 w-4" />
         </button>
-        <button type="button" onClick={onSkip} data-testid="button-checkin-skip" className="rounded-full px-4 py-2.5 text-sm text-muted-foreground underline-offset-4 hover:underline">
-          {t("Skip")}
+        <button type="button" onClick={onSkip} data-testid="button-checkin-skip" className="min-h-11 rounded-full px-4 py-2.5 text-sm text-muted-foreground underline-offset-4 hover:underline">
+          {t("Skip check-in")}
         </button>
       </div>
     </div>
@@ -243,10 +243,10 @@ export default function PracticePage() {
       <div ref={headingRef} tabIndex={-1} className="flex-1 outline-none">
         {phase === "before" && (
           <CheckIn
-            title={t("Before you begin, how do you feel?")}
+            title={t("Optional: how do you feel before the practice?")}
             value={before}
             onPick={setBefore}
-            cta={t("Begin")}
+            cta={t("Start practice")}
             onContinue={() => setPhase("steps")}
             onSkip={() => {
               setBefore(undefined);
@@ -276,10 +276,10 @@ export default function PracticePage() {
 
         {phase === "after" && (
           <CheckIn
-            title={t("And now, how do you feel?")}
+            title={t("Optional: how do you feel after the practice?")}
             value={after}
             onPick={setAfter}
-            cta={t("Finish")}
+            cta={t("Finish practice")}
             onContinue={() => finish(after)}
             onSkip={() => finish(undefined)}
           />

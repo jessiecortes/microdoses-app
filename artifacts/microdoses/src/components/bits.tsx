@@ -63,9 +63,9 @@ export function PracticeCard({ practice, footer }: { practice: Practice; footer?
             <PillarTag key={p} pillar={p} />
           ))}
         </div>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-3 text-xs font-medium text-primary-foreground">
+          {t("Start practice")}
           <ArrowRight className="h-4 w-4" />
-          <span className="sr-only">{t("Start {name}", { name: practice.name })}</span>
         </span>
       </div>
       {footer}
