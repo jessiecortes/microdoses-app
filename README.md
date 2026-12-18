@@ -24,6 +24,10 @@ The app was built as a review demo for psychologist Raul Rojas and his clients. 
 
 Practice sessions usually take about one to two minutes. The app intentionally avoids compulsory reflection and punitive progress mechanics.
 
+## Design considerations
+
+Keep the interaction focused and serene: soft, neutral colors, short practices, positive as well as difficult mood choices, and optional reflection. The selected-entry email workflow must never send automatically, save the recipient address, or silently truncate long notes.
+
 ## Data and privacy
 
 The demo stores practice sessions, check-ins, journal notes, and language preference in the browser's `localStorage`.
@@ -66,57 +70,47 @@ lib/
 scripts/            Workspace and maintenance scripts
 ```
 
-## Requirements
+## Local prerequisites
 
-- Node.js 24
-- pnpm
+- Node.js 24 (see `.nvmrc` / `.node-version`)
+- pnpm 10.32.1: install it with `npm install -g pnpm@10.32.1`
+- Git
 
-The project configuration is prepared for Replit and uses pnpm workspaces.
+The project is a normal pnpm workspace and runs independently on Windows, macOS, or Linux. No hosted IDE account is required.
 
-## Run locally
+## Quick start
 
-Install workspace dependencies:
-
-```bash
-pnpm install
+```sh
+git clone https://github.com/jessiecortes/microdoses-app.git
+cd microdoses-app
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Start the React application with the environment values required by Vite:
+Open http://localhost:5173. No API, database, or credentials are required for the browser-based demo.
+Edit `artifacts/microdoses/src/`; Vite automatically reloads changes.
+Optional configuration: copy `.env.example` to `.env` using your editor or file manager.
 
-```bash
-PORT=5173 BASE_PATH=/ pnpm --filter @workspace/microdoses run dev
-```
+## Development commands
 
-Open `http://localhost:5173`.
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the browser demo |
+| `pnpm typecheck` | Check TypeScript across the workspace |
+| `pnpm build` | Type-check and build all workspaces |
+| `pnpm build:web` | Build only the web app |
+| `pnpm preview` | Preview the web build at http://localhost:5173 |
+| `pnpm dev:mockups` | Open the optional design sandbox on port 5174 |
+| `pnpm codegen` | Regenerate clients and schemas from OpenAPI |
 
-Run all type checks:
+The deployable web bundle is `artifacts/microdoses/dist/public/`. Configure the static host to serve `index.html` for client-side routes. Browser storage remains device-local.
 
-```bash
-pnpm run typecheck
-```
+## Optional API and database development
 
-Build the workspace:
-
-```bash
-pnpm run build
-```
-
-## Optional API setup
-
-The API workspace requires a PostgreSQL connection string:
-
-```bash
-DATABASE_URL="postgresql://..." pnpm --filter @workspace/api-server run dev
-```
-
-The API server runs on port 5000.
-
-For database and API development:
-
-```bash
-pnpm --filter @workspace/db run push
-pnpm --filter @workspace/api-spec run codegen
-```
+Run `pnpm dev:api` in a separate terminal to start the API at http://localhost:5000.
+The current API exposes `/api/healthz`; the wellbeing demo does not use it.
+For future database work, copy `.env.example` to `.env`, start local PostgreSQL with `docker compose up -d --wait` (Docker Desktop or Docker Compose required), and run `pnpm db:push` when introducing a schema.
+Alternatively supply a development PostgreSQL URL. Do not use a production database for schema experiments.
 
 ## Safety and support
 
