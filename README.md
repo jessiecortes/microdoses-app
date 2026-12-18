@@ -10,6 +10,29 @@ The app was built as a review demo for psychologist Raul Rojas and his clients. 
 
 > **POC status:** This is a product and content review demo, not a diagnosis or treatment service. The practices have not been clinically reviewed, and the app is not monitored or connected to emergency support.
 
+**Standalone development:** Clone this repository and run the app locally with Node.js and pnpm. Replit, API credentials and a database are not required for the main demo.
+
+## Local prerequisites
+
+- Node.js 24 (see `.nvmrc` / `.node-version`)
+- pnpm 10.32.1: install it with `npm install -g pnpm@10.32.1`
+- Git
+
+The project is a normal pnpm workspace configured for Windows, macOS and Linux. No hosted IDE account is required. GitHub repository access is required to clone a private repository.
+
+## Quick start
+
+```sh
+git clone https://github.com/jessiecortes/microdoses-app.git
+cd microdoses-app
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://localhost:5173. No API, database, or credentials are required for the browser-based demo.
+Edit `artifacts/microdoses/src/`; Vite automatically reloads changes.
+Optional configuration: copy `.env.example` to `.env` using your editor or file manager.
+
 ## What the app includes
 
 - A daily landing page that selects from today's practice or suggests a practice based on an optional mood choice
@@ -70,26 +93,24 @@ lib/
 scripts/            Workspace and maintenance scripts
 ```
 
-## Local prerequisites
+## Application routes
 
-- Node.js 24 (see `.nvmrc` / `.node-version`)
-- pnpm 10.32.1: install it with `npm install -g pnpm@10.32.1`
-- Git
+| Route | Purpose |
+| --- | --- |
+| `/` | Today: daily practice and optional mood selection |
+| `/practices` | Practice catalog |
+| `/practice/:id` | Guided practice session |
+| `/week` | Seven-day plan |
+| `/progress` | Practice history, check-ins and journals |
+| `/about` | App and framework information |
 
-The project is a normal pnpm workspace and runs independently on Windows, macOS, or Linux. No hosted IDE account is required.
+## Where to make changes
 
-## Quick start
-
-```sh
-git clone https://github.com/jessiecortes/microdoses-app.git
-cd microdoses-app
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-Open http://localhost:5173. No API, database, or credentials are required for the browser-based demo.
-Edit `artifacts/microdoses/src/`; Vite automatically reloads changes.
-Optional configuration: copy `.env.example` to `.env` using your editor or file manager.
+- `artifacts/microdoses/src/pages/` — screens and user workflows
+- `artifacts/microdoses/src/components/` — shared React components and layout
+- `artifacts/microdoses/src/lib/` — client-side utilities and language support
+- `artifacts/microdoses/vite.config.ts` — local server and production build configuration
+- `lib/api-spec/openapi.yaml` — optional backend API contract
 
 ## Development commands
 
@@ -103,6 +124,15 @@ Optional configuration: copy `.env.example` to `.env` using your editor or file 
 | `pnpm dev:mockups` | Open the optional design sandbox on port 5174 |
 | `pnpm codegen` | Regenerate clients and schemas from OpenAPI |
 
+## Build and preview
+
+```sh
+pnpm build
+pnpm preview
+```
+
+Open http://localhost:5173. For a frontend-only deployment, use `pnpm build:web`.
+
 The deployable web bundle is `artifacts/microdoses/dist/public/`. Configure the static host to serve `index.html` for client-side routes. Browser storage remains device-local.
 
 ## Optional API and database development
@@ -111,6 +141,20 @@ Run `pnpm dev:api` in a separate terminal to start the API at http://localhost:5
 The current API exposes `/api/healthz`; the wellbeing demo does not use it.
 For future database work, copy `.env.example` to `.env`, start local PostgreSQL with `docker compose up -d --wait` (Docker Desktop or Docker Compose required), and run `pnpm db:push` when introducing a schema.
 Alternatively supply a development PostgreSQL URL. Do not use a production database for schema experiments.
+
+## Configuration and troubleshooting
+
+The root [`.env.example`](.env.example) documents the optional `WEB_PORT`, `BASE_PATH`, `MOCKUP_PORT`, `API_PORT`, `API_HOST` and `DATABASE_URL` settings. Copy it to `.env` only if you need overrides. Never commit real credentials.
+
+- If port 5173 is occupied, set `WEB_PORT` in `.env` or stop the other server.
+- If installation fails, confirm Node.js 24 and pnpm 10.32.1, then run `pnpm install --frozen-lockfile`.
+- Browser-local data is scoped to the browser and origin; changing ports may show a different journal/history.
+
+## Verification and contributions
+
+The standalone app has passed a local Linux frozen-lockfile install, TypeScript checks, production build, and HTTP smoke checks of development routes and built assets. The [CI workflow](.github/workflows/ci.yml) runs install/build checks on Linux, Windows and macOS, plus a Linux web-preview smoke check. See [Actions](https://github.com/jessiecortes/microdoses-app/actions) for the current results.
+
+For contributions, create a branch, make changes under the relevant workspace, run `pnpm build`, and open a pull request describing the change and how it was tested. Keep practice content, privacy limitations, and the review-demo status intact.
 
 ## Safety and support
 
